@@ -1,0 +1,25 @@
+{
+  "name": "wmm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WMM — Worker Multimodal Media & Presentations: Remote MCP (Streamable HTTP) + Gemini 3.8 TTS, Image, Veo 3.1 Video, Slide Decks & QuickTime macOS Integration",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "agents": "^0.24.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.145.0"
+  }
+}

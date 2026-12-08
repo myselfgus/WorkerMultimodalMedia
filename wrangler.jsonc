@@ -1,0 +1,92 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wmm",
+  "main": "src/index.ts",
+  "account_id": "definido-na-implantacao",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "keep_names": true,
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "wmm.exemplo.dev",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "browser": {
+    "binding": "MYBROWSER"
+  },
+  "worker_loaders": [
+    {
+      "binding": "LOADER"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "wai-bucket"
+    }
+  ],
+  "agent_memory": [
+    {
+      "binding": "MEMORY",
+      "namespace": "wmm"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "STUDIO_AGENT",
+        "class_name": "StudioAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "StudioAgent"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "wmm-studio-workflow",
+      "binding": "STUDIO_WORKFLOW",
+      "class_name": "StudioWorkflow"
+    }
+  ],
+  "secrets_store_secrets": [
+    {
+      "binding": "GEMINI_API_KEY",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GEMINI_API_KEY"
+    },
+    {
+      "binding": "GCP_SERVICE_ACCOUNT",
+      "store_id": "ceac8411b530490b9b473ad7de81f45b",
+      "secret_name": "GCP_SERVICE_ACCOUNT"
+    }
+  ],
+  "vars": {
+    "GEMINI_API_BASE": "https://aiplatform.googleapis.com",
+    "GCP_PROJECT_ID": "zerozero44",
+    "GCS_BUCKET": "zerozero44-audio",
+    "DEFAULT_TTS_MODEL": "gemini-3.8-flash-tts",
+    "DEFAULT_TEXT_MODEL": "gemini-3.8-flash",
+    "DEFAULT_IMAGE_MODEL": "gemini-3.1-flash-image",
+    "DEFAULT_VIDEO_MODEL": "veo-3.1-fast-generate-preview",
+    "MEDIA_PREFIX": "wmm-media/"
+  }
+}
