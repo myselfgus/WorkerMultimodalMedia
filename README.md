@@ -1,13 +1,23 @@
 <p align="center">
-  <img src="docs/marca/plataforma.svg" alt="Plataforma" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/voither-fina-escuro.svg">
+    <img src="docs/marca/voither-fina.svg" alt="Voither" width="240">
+  </picture>
 </p>
 
-<h1 align="center">WMM · Worker Multimodal Media</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/polypress-logo-escuro.svg">
+    <img src="docs/marca/polypress-logo.svg" alt="Voither Polypress" width="340">
+  </picture>
+</p>
+
+<h1 align="center">Voither Polypress · estúdio de mídia e documentos</h1>
 
 <p align="center">
-  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-3f3f46?style=flat-square">
-  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Workflows%20%C2%B7%20Durable%20Objects-27272a?style=flat-square">
-  <img alt="Multimodal" src="https://img.shields.io/badge/m%C3%ADdia-voz%20%C2%B7%20imagem%20%C2%B7%20v%C3%ADdeo%20%C2%B7%20documentos-3f3f46?style=flat-square">
+  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-A8347F?style=flat-square">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Workflows%20%C2%B7%20Durable%20Objects-A8347F?style=flat-square">
+  <img alt="Multimodal" src="https://img.shields.io/badge/m%C3%ADdia-voz%20%C2%B7%20imagem%20%C2%B7%20v%C3%ADdeo%20%C2%B7%20documentos-A8347F?style=flat-square">
 </p>
 
 ---
@@ -20,6 +30,7 @@ Este repositório é o worker `wmm` (Cloudflare Workers, TypeScript).
 
 ## Sumário
 
+- [Na Voither](#na-voither)
 - [O que o WMM cria](#o-que-o-wmm-cria)
 - [Arquitetura](#arquitetura)
 - [Como um pedido vira mídia](#como-um-pedido-vira-mídia)
@@ -33,9 +44,43 @@ Este repositório é o worker `wmm` (Cloudflare Workers, TypeScript).
 - [Pontos de acesso](#pontos-de-acesso)
 - [Ligações com a plataforma](#ligações-com-a-plataforma)
 - [Segurança](#segurança)
+- [Recursos e dados](#recursos-e-dados)
 - [Tecnologia](#tecnologia)
+- [Comandos](#comandos)
 - [Estrutura do repositório](#estrutura-do-repositório)
+- [Sobre esta cópia pública](#sobre-esta-cópia-pública)
 - [Autoria](#autoria)
+
+## Na Voither
+
+A **Voither** é a plataforma. Cada módulo dela tem um nome, um ícone e uma cor. Este repositório é o **Voither Polypress** (Worker `wmm`).
+
+| | Módulo | Papel | Cor | Código público |
+|---|---|---|---|---|
+| <img src="docs/marca/praticien.svg" alt="" height="22"> | Voither Praticien | médico | esmeralda `#00764F` | [StagePraticien](https://github.com/myselfgus/StagePraticien) |
+| <img src="docs/marca/utente.svg" alt="" height="22"> | Voither Utente | paciente | safira `#3A58C3` | [WorkerPatientAgent](https://github.com/myselfgus/WorkerPatientAgent) |
+| <img src="docs/marca/kalender.svg" alt="" height="22"> | Voither Kalender | agenda | água-marinha `#008399` | [StageSchedular](https://github.com/myselfgus/StageSchedular) |
+| <img src="docs/marca/ambiance.svg" alt="" height="22"> | Voither Ambiance | consulta | rubi `#AF283D` | [StageAmbiance](https://github.com/myselfgus/StageAmbiance), [WorkerScribeMeetings](https://github.com/myselfgus/WorkerScribeMeetings) |
+| <img src="docs/marca/sema.svg" alt="" height="22"> | Voither Sema | linguagem | ametista `#7945AB` | [StageSemiolex](https://github.com/myselfgus/StageSemiolex) |
+| <img src="docs/marca/apotheca.svg" alt="" height="22"> | Voither Apotheca | prescrição | topázio `#AB7306` | [apotheca](https://github.com/myselfgus/apotheca) |
+| <img src="docs/marca/ward.svg" alt="" height="22"> | Voither Ward | gestão | cornalina `#B64E10` | — |
+| <img src="docs/marca/polypress.svg" alt="" height="22"> | **Voither Polypress** | mídia | turmalina `#A8347F` | [WorkerMultimodalMedia](https://github.com/myselfgus/WorkerMultimodalMedia) |
+
+Infraestrutura comum aos módulos: [WorkerDevelopWorker](https://github.com/myselfgus/WorkerDevelopWorker), [UsersAccessEntrance](https://github.com/myselfgus/UsersAccessEntrance), [TrainingNewTrainees](https://github.com/myselfgus/TrainingNewTrainees), [LinguisticClinicalCorpus](https://github.com/myselfgus/LinguisticClinicalCorpus), [StageRTT](https://github.com/myselfgus/StageRTT), [StageMCP](https://github.com/myselfgus/StageMCP).
+
+### Com quem este serviço conversa
+
+```mermaid
+flowchart LR
+  n_wmm(["Voither Polypress<br/>wmm"]):::polypress
+  n_dr_doctor["Voither Praticien<br/>dr-doctor"]:::praticien
+  n_dr_doctor -->|"WmmRPC"| n_wmm
+  classDef praticien stroke:#00764F,stroke-width:2px
+  classDef polypress stroke:#A8347F,stroke-width:2px
+  style n_wmm stroke-width:4px
+```
+
+As setas vêm das ligações de serviço declaradas no `wrangler.jsonc` deste repositório e dos outros repositórios públicos da Voither. O rótulo da seta é o ponto de entrada chamado (`fetch` quando a chamada é HTTP).
 
 ## O que o WMM cria
 
@@ -305,7 +350,7 @@ Um método por ferramenta (`generateSpeech`, `generateImage`, `generatePresentat
 | Quem chama | Para quê |
 |---|---|
 | [Praticien](https://github.com/myselfgus/StagePraticien) | imagens na conversa do médico, fala das respostas e as demais mídias, pela ferramenta `wmm` |
-| [Usager](https://github.com/myselfgus/StageUsager) | imagens na conversa do paciente e voz das respostas e de "Seu caso" |
+| [Utente](https://github.com/myselfgus/StageUsager) | imagens na conversa do paciente e voz das respostas e de "Seu caso" |
 | Assistentes, pelo MCP | todas as ferramentas |
 
 O WMM não chama outros serviços da plataforma. Ele depende só dos modelos e do armazenamento.
@@ -316,6 +361,34 @@ O WMM não chama outros serviços da plataforma. Ele depende só dos modelos e d
 - **Escrita restrita** à área de mídia do WMM.
 - **Superfícies de interface** são validadas contra um catálogo fechado antes de exibir.
 - **Páginas geradas** escapam os textos recebidos.
+
+## Recursos e dados
+
+Onde este Worker guarda dados e o que ele usa da Cloudflare, lido do `wrangler.jsonc`.
+
+```mermaid
+flowchart LR
+  W(["Worker<br/>wmm"])
+  W --- r1[("R2<br/>wai-bucket")]
+  W --- r2{{"Durable Object<br/>StudioAgent"}}
+  W --- r3[/"Workflow<br/>wmm-studio-workflow"/]
+  W --- r4["Workers AI"]
+  W --- r5["Agent Memory"]
+  W --- r6["Browser Rendering"]
+  W --- r7["Worker Loader"]
+  W --- r8["Secrets Store"]
+```
+
+| Recurso | Nome | Binding |
+|---|---|---|
+| R2 | `wai-bucket` | `BUCKET` |
+| Durable Object | `StudioAgent` | `STUDIO_AGENT` |
+| Workflow | `wmm-studio-workflow` | `STUDIO_WORKFLOW` |
+| Workers AI | — | — |
+| Agent Memory | — | — |
+| Browser Rendering | — | — |
+| Worker Loader | — | — |
+| Secrets Store | — | — |
 
 ## Tecnologia
 
@@ -329,6 +402,17 @@ O WMM não chama outros serviços da plataforma. Ele depende só dos modelos e d
 | Páginas | Mermaid, KaTeX |
 | Assistentes | MCP |
 | Testes | Vitest |
+
+## Comandos
+
+| Comando | O que roda |
+|---|---|
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build` | `wrangler deploy --dry-run` |
+| `npm run deploy` | `wrangler deploy` |
+| `npm run test` | `vitest run` |
+
+Nesta cópia, os endereços e identificadores do `wrangler.jsonc` são exemplos. Para publicar, é preciso trocar pelos da própria conta Cloudflare.
 
 ## Estrutura do repositório
 
@@ -350,8 +434,15 @@ test/                 testes
 docs/marca/           identidade visual
 ```
 
+## Sobre esta cópia pública
+
+- **Estado do código:** igual ao da fonte em 04/12/2026 (commit `da66221` da fonte).
+- **O que muda em relação à fonte:** 2 arquivos, em que endereços e identificadores de implantação foram trocados por exemplos. Os outros arquivos de código são idênticos, um a um.
+- **O que não vem:** as notas internas de desenvolvimento e o histórico de commits, que ficam na fonte.
+- **Uso:** público para leitura; todos os direitos reservados. Veja [LICENSE](LICENSE).
+
 ## Autoria
 
 Criado e mantido por **Gustavo Mendes e Silva** (IREAJE). Contato: doctor@drgustavomendes.com.
 
-<p align="center"><img src="docs/marca/plataforma.svg" alt="" width="220"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/modulos-escuro.svg"><img src="docs/marca/modulos.svg" alt="Módulos da Voither: Praticien, Utente, Kalender, Ambiance, Sema, Apotheca, Ward e Polypress" width="520"></picture></p>
